@@ -24,7 +24,7 @@ const Edit = () => {
         }
 
         setCurDiaryItem(currentDiaryItem);
-    }, [params.id, data]);
+    }, [params.id]);
 
 
     const onClickDelete = () => {

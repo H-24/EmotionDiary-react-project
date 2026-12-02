@@ -54,7 +54,7 @@ export const DiaryDispatchContext = createContext();
 // 4. "/edit" : 기존 일기를 수정하는 edit 페이지
 function App() {
   const [data, dispatch] = useReducer(reducer, mockData);
-  const idRef = useRef(3);
+  const idRef = useRef(4);
 
   // 새로운 일기 추가
   const onCreate = (createdDate, emotionId, content) => {
