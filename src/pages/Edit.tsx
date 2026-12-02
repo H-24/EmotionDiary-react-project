@@ -4,14 +4,25 @@ import Button from "../components/Button";
 import Editor from "../components/Editor";
 import { useContext, useEffect, useState } from "react";
 import { DiaryDispatchContext, DiaryStateContext } from "../App";
+import type { DiaryInput } from '../types/diary';
 
 const Edit = () => {
     const params = useParams();
     const nav = useNavigate();
-    const { onDelete, onUpdate } = useContext(DiaryDispatchContext);
+    const diaryActions = useContext(DiaryDispatchContext);
+
+    if(diaryActions === null) {
+        throw new Error("DiaryDispatchContext를 찾을 수 없습니다.");
+    }
+
+    const { onUpdate, onDelete } = diaryActions;
 
     const data = useContext(DiaryStateContext);
     const [curDiaryItem, setCurDiaryItem] = useState();
+
+    if (data === null) {
+        throw new Error('DiaryStateContext를 찾을 수 없습니다.');
+    }
 
     useEffect(() => {
         const currentDiaryItem = data.find(
@@ -32,15 +43,15 @@ const Edit = () => {
             window.confirm("일기를 정말 삭제할까요? 다시 복구되지 않아요!")
         ) {
             // 일기 삭제 로직
-            onDelete(params.id);
+            onDelete(Number(params.id));
             nav("/", { replace: true });
         }
     };
 
-    const onSubmit = (input) => {
+    const onSubmit = (input : DiaryInput) => {
         if (window.confirm("일기를 정말 수정할까요?")) {
             onUpdate(
-                params.id,
+                Number(params.id),
                 input.createdDate.getTime(),
                 input.emotionId,
                 input.content

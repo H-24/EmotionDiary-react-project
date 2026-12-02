@@ -9,7 +9,7 @@ const Diary = () => {
   const params = useParams();
   const nav = useNavigate();
 
-  const curDiaryItem = useDiary(params.id);
+  const curDiaryItem = useDiary(Number(params.id));
 
   if (!curDiaryItem) {
     return <div>데이터 로딩중...!</div>;

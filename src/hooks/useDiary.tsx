@@ -2,10 +2,14 @@ import { useContext, useState, useEffect } from "react";
 import { DiaryStateContext } from "../App";
 import { useNavigate } from "react-router-dom";
 
-const useDiary = (id) => {
+const useDiary = (id:number) => {
   const data = useContext(DiaryStateContext);
   const [curDiaryItem, setCurDiaryItem] = useState();
   const nav = useNavigate();
+
+  if(data === null) {
+    throw new Error('DiaryStateContext를 찾을 수 없습니다.');
+  }
 
   useEffect(() => {
     const currentDiaryItem = data.find(

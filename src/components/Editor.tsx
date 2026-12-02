@@ -3,11 +3,16 @@ import EmotionItem from './EmotionItem';
 import Button from "./Button";
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { getStringedDate } from '../util/get-Stringed-Date';
+import { getStringedDate } from '../util/get-stringed-date';
 import { emotionList } from '../util/constants';
+import type { Diary, DiaryInput } from '../types/diary';
 
+interface EditorProps {
+  initData?: Diary;
+  onSubmit: (input: DiaryInput) => void;
+}
 
-const Editor = ({ initData, onSubmit }) => {
+const Editor = ({ initData, onSubmit }: EditorProps) => {
   const nav = useNavigate();
 
   const [input, setInput] = useState({
@@ -25,9 +30,9 @@ const Editor = ({ initData, onSubmit }) => {
     }
   }, [initData]);
 
-  const onChangeInput = (e) => {
-    let name = e.target.name;
-    let value = e.target.value;
+  const onChangeInput = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const name = e.target.name;
+    let value: string | Date = e.target.value;
 
     if (name === 'createdDate') {
       value = new Date(value);

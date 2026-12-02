@@ -7,6 +7,43 @@ import Edit from './pages/Edit'
 import NotFound from './pages/NotFound'
 import { createContext, useReducer, useRef } from 'react'
 
+interface Diary {
+  id: number;
+  createdDate: number;
+  emotionId: number;
+  content: string;
+}
+
+interface DiaryActions {
+  onCreate: (
+    createdDate: number,
+    emotionId: number,
+    content: string
+  ) => void;
+
+  onUpdate: (
+    id: number,
+    createdDate: number,
+    emotionId: number,
+    content: string
+  ) => void;
+
+  onDelete: (id: number) => void;
+}
+
+type Action =
+  | {
+    type: 'CREATE';
+    data: Diary;
+  }
+  | {
+    type: 'UPDATE';
+    data: Diary;
+  } | {
+    type: 'DELETE';
+    id: number;
+  };
+
 const mockData = [
   {
     id: 1,
@@ -28,7 +65,7 @@ const mockData = [
   },
 ];
 
-function reducer(state, action) {
+function reducer(state: Diary[], action: Action) {
   switch (action.type) {
     case 'CREATE':
       return [action.data, ...state];
@@ -45,8 +82,8 @@ function reducer(state, action) {
   }
 }
 
-export const DiaryStateContext = createContext();
-export const DiaryDispatchContext = createContext();
+export const DiaryStateContext = createContext<Diary[] | null>(null);
+export const DiaryDispatchContext = createContext<DiaryActions | null>(null);
 
 // 1. "/" : 모든 일기를 조회하는 Home 페이지
 // 2. "/new" : 새로운 일기를 작성하는 New 페이지
@@ -57,7 +94,7 @@ function App() {
   const idRef = useRef(4);
 
   // 새로운 일기 추가
-  const onCreate = (createdDate, emotionId, content) => {
+  const onCreate = (createdDate: number, emotionId: number, content: string) => {
     dispatch({
       type: 'CREATE',
       data: {
@@ -70,7 +107,7 @@ function App() {
   };
 
   // 기존 일기 수정
-  const onUpdate = (id, createdDate, emotionId, content) => {
+  const onUpdate = (id: number, createdDate: number, emotionId: number, content: string) => {
     dispatch({
       type: 'UPDATE',
       data: { id, createdDate, emotionId, content },
@@ -78,7 +115,7 @@ function App() {
   };
 
   // 기존 일기 삭제
-  const onDelete = (id) => {
+  const onDelete = (id: number) => {
     dispatch({
       type: 'DELETE',
       id,
@@ -88,11 +125,11 @@ function App() {
   return (
     <>
       <DiaryStateContext.Provider value={data}>
-        <DiaryDispatchContext.Provider 
-        value={{ 
-          onCreate, 
-          onUpdate, 
-          onDelete 
+        <DiaryDispatchContext.Provider
+          value={{
+            onCreate,
+            onUpdate,
+            onDelete
           }}>
           <Routes>
             <Route path='/' element={<Home />} />

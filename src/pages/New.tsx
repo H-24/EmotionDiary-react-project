@@ -4,12 +4,19 @@ import Button from '../components/Button';
 import { useNavigate } from 'react-router-dom';
 import { DiaryDispatchContext } from '../App';
 import { useContext } from 'react';
+import type { DiaryInput } from '../types/diary';
 
 const New = () => {
     const nav = useNavigate();
-    const { onCreate } = useContext(DiaryDispatchContext);
+    const diaryActions = useContext(DiaryDispatchContext);
 
-    const onSubmit = (input) => {
+    if (diaryActions === null) {
+        throw new Error("DiaryDispatchContext를 찾을 수 없습니다.");
+    }
+
+    const { onCreate } = diaryActions;
+
+    const onSubmit = (input : DiaryInput) => {
         onCreate(
             input.createdDate.getTime(),
             input.emotionId,

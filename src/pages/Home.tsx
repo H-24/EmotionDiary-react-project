@@ -3,8 +3,9 @@ import Header from '../components/Header';
 import DiaryList from '../components/DiaryList';
 import { useContext, useState } from 'react';
 import { DiaryStateContext } from '../App';
+import type { Diary } from '../types/diary';
 
-const getMonthlyData = (pivotDate, data) => {
+const getMonthlyData = (pivotDate: Date, data: Diary[]) : Diary[] => {
         // 1. 해당 월의 시작 시간 구하기
         // 2. 해당 월의 마지막 시간 구하기
         // 3. 해당 범위에 포함되는 데이터만 반환
@@ -33,6 +34,10 @@ const getMonthlyData = (pivotDate, data) => {
 const Home = () => {
     const data = useContext(DiaryStateContext);
     const [pivotDate, setPivotDate] = useState(new Date());
+    
+    if (data === null) {
+        throw new Error('DiaryStateContext를 찾을 수 없습니다.');
+    }
     
     const monthlyData = getMonthlyData(pivotDate, data);
 

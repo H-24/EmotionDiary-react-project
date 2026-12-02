@@ -1,9 +1,15 @@
 import './Button.css'
 
-const Button = ({text, type, onClick}) => {
-    return <button 
-    className={`Button Button_${type}`}
-    onClick={onClick}>
+interface ButtonProps {
+    text: string;
+    onClick: () => void;
+    type?: "DEFAULT" | "POSITIVE" | "NEGATIVE";
+}
+
+const Button = ({ text, type, onClick }: ButtonProps) => {
+    return <button
+        className={`Button Button_${type}`}
+        onClick={onClick}>
         {text}
     </button>;
 };

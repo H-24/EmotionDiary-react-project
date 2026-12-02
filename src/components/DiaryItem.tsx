@@ -2,8 +2,9 @@ import './DiaryItem.css'
 import { getEmotionImage } from '../util/get-emotion-image';
 import Button from './Button';
 import { useNavigate } from 'react-router-dom';
+import type { Diary } from '../types/diary';
 
-const DiaryItem = ({ id, createdDate, emotionId, content }) => {
+const DiaryItem = ({ id, createdDate, emotionId, content }:Diary) => {
     const nav = useNavigate();
 
     return (

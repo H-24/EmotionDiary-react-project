@@ -1,12 +1,19 @@
 import "./EmotionItem.css";
 import { getEmotionImage } from "../util/get-emotion-image";
 
+interface EmotionItemProps {
+  emotionId: number;
+  emotionName: string;
+  isSelected: boolean;
+  onClick: () => void;
+}
+
 const EmotionItem = ({
   emotionId,
   emotionName,
   isSelected,
   onClick
-}) => {
+}:EmotionItemProps) => {
   return (
     <div
       onClick={onClick}
