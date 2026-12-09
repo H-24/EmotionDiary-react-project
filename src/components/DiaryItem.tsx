@@ -12,7 +12,7 @@ const DiaryItem = ({ id, createdDate, emotionId, content }:Diary) => {
             <div
                 onClick={() => nav(`/diary/${id}`)}
                 className={`img_section img_section_${emotionId}`}>
-                <img src={getEmotionImage(emotionId)} />
+                <img src={getEmotionImage(emotionId) ?? ''} />
             </div>
             <div
                 onClick={() => nav(`/diary/${id}`)}

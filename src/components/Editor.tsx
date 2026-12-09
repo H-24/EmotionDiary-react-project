@@ -30,10 +30,8 @@ const Editor = ({ initData, onSubmit }: EditorProps) => {
     }
   }, [initData]);
 
-  const onChangeInput = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const name = e.target.name;
-    let value: string | Date = e.target.value;
-
+  const onChangeInput = (name: string, value: string | number | Date) => {
+   
     if (name === 'createdDate') {
       value = new Date(value);
     }
@@ -54,7 +52,7 @@ const Editor = ({ initData, onSubmit }: EditorProps) => {
         <h4>오늘의 날짜</h4>
         <input
           name='createdDate'
-          onChange={onChangeInput}
+          onChange={(e) => onChangeInput(e.target.name, e.target.value)}
           value={getStringedDate(input.createdDate)}
           type="date"
         />
@@ -65,12 +63,7 @@ const Editor = ({ initData, onSubmit }: EditorProps) => {
           {emotionList.map((item) => (
             <EmotionItem
               onClick={() =>
-                onChangeInput({
-                  target: {
-                    name: 'emotionId',
-                    value: item.emotionId,
-                  },
-                })
+                onChangeInput('emotionId', item.emotionId)
               }
               key={item.emotionId}
               {...item}
@@ -84,7 +77,7 @@ const Editor = ({ initData, onSubmit }: EditorProps) => {
         <textarea
           name='content'
           value={input.content}
-          onChange={onChangeInput}
+          onChange={(e) => onChangeInput(e.target.name, e.target.value)}
           placeholder="오늘은 어땠나요?" />
       </section>
       <section className="button_section">

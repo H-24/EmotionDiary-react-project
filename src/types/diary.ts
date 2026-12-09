@@ -10,3 +10,5 @@ export interface DiaryInput {
   emotionId: number;
   content: string;
 }
+
+export type ViewerProps = Omit<Diary, 'id' | 'createdDate'>;

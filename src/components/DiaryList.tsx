@@ -2,13 +2,18 @@ import './DiaryList.css'
 import DiaryItem from './DiaryItem';
 import Button from './Button';
 import { useNavigate } from 'react-router-dom';
-import { useState } from 'react';
+import React, { useState } from 'react';
+import type { Diary } from '../types/diary';
 
-const DiaryList = ({ data }) => {
+interface DiaryListProps {
+  data: Diary[];
+}
+
+const DiaryList = ({ data } : DiaryListProps) => {
     const nav = useNavigate();
     const [sortType, setSortType] = useState('latest');
 
-    const onChangeSortType = (e) => {
+    const onChangeSortType = (e : React.ChangeEvent<HTMLSelectElement>) => {
         setSortType(e.target.value);
     };
 

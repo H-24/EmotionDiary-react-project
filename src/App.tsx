@@ -32,6 +32,10 @@ interface DiaryActions {
 }
 
 type Action =
+  |{
+    type: 'INIT';
+    data: Diary[];
+  }
   | {
     type: 'CREATE';
     data: Diary;

@@ -1,10 +1,11 @@
 import { useContext, useState, useEffect } from "react";
 import { DiaryStateContext } from "../App";
 import { useNavigate } from "react-router-dom";
+import type { Diary } from '../types/diary';
 
 const useDiary = (id:number) => {
   const data = useContext(DiaryStateContext);
-  const [curDiaryItem, setCurDiaryItem] = useState();
+  const [curDiaryItem, setCurDiaryItem] = useState<Diary | undefined>();
   const nav = useNavigate();
 
   if(data === null) {

@@ -4,7 +4,7 @@ import Button from "../components/Button";
 import Editor from "../components/Editor";
 import { useContext, useEffect, useState } from "react";
 import { DiaryDispatchContext, DiaryStateContext } from "../App";
-import type { DiaryInput } from '../types/diary';
+import type { DiaryInput, Diary } from '../types/diary';
 
 const Edit = () => {
     const params = useParams();
@@ -18,7 +18,7 @@ const Edit = () => {
     const { onUpdate, onDelete } = diaryActions;
 
     const data = useContext(DiaryStateContext);
-    const [curDiaryItem, setCurDiaryItem] = useState();
+    const [curDiaryItem, setCurDiaryItem] = useState<Diary | undefined>(undefined);
 
     if (data === null) {
         throw new Error('DiaryStateContext를 찾을 수 없습니다.');

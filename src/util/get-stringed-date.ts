@@ -1,8 +1,8 @@
-export const getStringedDate = (targetDate) => {
-  // 날짜 -> YYYY-MM-DD 
+export const getStringedDate = (targetDate: Date): string => {
+  // 날짜 -> YYYY-MM-DD
   const year = targetDate.getFullYear();
-  let month = targetDate.getMonth() + 1;
-  let date = targetDate.getDate();
+  let month: number | string = targetDate.getMonth() + 1;
+  let date: number | string = targetDate.getDate();
 
   if (month < 10) {
     month = `0${month}`;

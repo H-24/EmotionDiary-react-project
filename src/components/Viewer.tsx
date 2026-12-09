@@ -1,9 +1,9 @@
 import "./Viewer.css";
 import { getEmotionImage } from "../util/get-emotion-image";
 import { emotionList } from '../util/constants';
-import type { Diary } from '../types/diary';
+import type { ViewerProps } from '../types/diary';
 
-const Viewer = ({ emotionId, content }: Diary) => {
+const Viewer = ({ emotionId, content }: ViewerProps) => {
     const emotionItem = emotionList.find(
         (item) => String(item.emotionId) === String(emotionId)
     );
@@ -20,7 +20,7 @@ const Viewer = ({ emotionId, content }: Diary) => {
                 <div
                     className={`emotion_img_wrapper emotion_img_wrapper_${emotionId}`}
                 >
-                    <img src={getEmotionImage(emotionId)} />
+                    <img src={getEmotionImage(emotionId) ?? ''} />
                     <div>{emotionItem.emotionName}</div>
                 </div>
             </section>
